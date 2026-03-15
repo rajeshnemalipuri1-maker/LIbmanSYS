@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign In — UniLibrary</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.role-tabs{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:4px;gap:4px;margin-bottom:24px}
+.rtab{flex:1;padding:8px;border-radius:var(--rs);font-size:13px;font-weight:600;color:var(--tm);cursor:pointer;text-align:center;transition:all var(--tr);border:none;background:transparent}
+.rtab.on{background:var(--white);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.demo-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg);border:1px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:all var(--tr);margin-bottom:6px}
+.demo-row:hover{border-color:var(--P);background:var(--Pbg)}
+.demo-role{font-size:12.5px;font-weight:700;color:var(--text)}
+.demo-cred{font-family:monospace;font-size:11px;color:var(--tm)}
+.demo-fill{font-size:11px;color:var(--P);margin-left:auto;font-weight:600}
+.pw-wrap{position:relative}.pw-wrap .fi{padding-right:40px}
+.pw-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--tl);cursor:pointer;font-size:15px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--tl);font-size:12px;margin:16px 0}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+</style>
+</head>
+<body>
+<div class="auth-pg">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="auth-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+      <span class="auth-logo-name">UniLibrary</span>
+    </div>
+
+    <div class="role-tabs" id="role-tabs">
+      <button class="rtab on" onclick="setRole('student',this)">Student</button>
+      <button class="rtab" onclick="setRole('librarian',this)">Librarian</button>
+      <button class="rtab" onclick="setRole('admin',this)">Admin</button>
+    </div>
+
+    <div id="role-pill" class="auth-role-pill" style="margin-bottom:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span id="role-lbl">Student Login</span>
+    </div>
+
+    <h2 class="auth-title">Welcome back</h2>
+    <p class="auth-sub" id="role-sub">Sign in with your student credentials or roll number.</p>
+
+    <!-- DEMO FILL -->
+    <div class="divider">Quick Access</div>
+    <div id="demo-panel"></div>
+    <div class="divider">or enter manually</div>
+
+    <div class="fg">
+      <label class="fl">Email or Roll Number <span>*</span></label>
+      <input type="text" id="lid" class="fi" placeholder="email@uni.edu or Y23CS001">
+      <div class="fhint" id="id-hint">Students can use roll number (e.g. Y23CS001) or email</div>
+    </div>
+    <div class="fg">
+      <label class="fl">Password <span>*</span></label>
+      <div class="pw-wrap">
+        <input type="password" id="lpwd" class="fi" placeholder="••••••••">
+        <button type="button" class="pw-eye" onclick="togglePw()">👁</button>
+      </div>
+      <div class="ferr on" id="lerr" style="display:none">Incorrect credentials. Please try again.</div>
+    </div>
+
+    <button class="btn btn-p btn-full btn-lg mt4" id="lbtn" onclick="doLogin()">Sign In</button>
+
+    <div class="auth-switch mt5" id="reg-link">
+      New student? <a href="register.html">Create account</a>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/db.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script>
+// redirect if already logged in
+const _s=DB.auth.sess();
+if(_s){const r={admin:'../admin/dashboard.html',librarian:'../librarian/dashboard.html',student:'../student/dashboard.html'};location.href=r[_s.role]||'login.html'}
+
+// prefill from index
+const _pf=sessionStorage.getItem('pf');
+if(_pf){const [e,p,role]=_pf.split('|');document.getElementById('lid').value=e;document.getElementById('lpwd').value=p;if(role)setRoleByName(role);sessionStorage.removeItem('pf')}
+
+const DEMOS={
+  student:[
+    {role:'Student — CS Branch',id:'Y23CS001',pw:'ananya123',label:'Ananya Sharma · Y23CS001'},
+    {role:'Student — Data Science',id:'Y23CD001',pw:'rohan123',label:'Rohan Verma · Y23CD001'},
+    {role:'Student (Overdue)',id:'Y23CS005',pw:'kavya123',label:'Kavya Reddy · Y23CS005'},
+  ],
+  librarian:[
+    {role:'Main Librarian',id:'librarian@uni.edu',pw:'librarian123',label:'Dr. Priya Sharma'},
+    {role:'Reference Librarian',id:'rajesh.lib@uni.edu',pw:'rajesh123',label:'Rajesh Kumar'},
+  ],
+  admin:[
+    {role:'System Administrator',id:'admin@uni.edu',pw:'admin123',label:'Prof. V. Ramachandran'},
+  ],
+};
+
+const ROLE_INFO={
+  student:{lbl:'Student Login',sub:'Sign in with your student email or roll number (e.g. Y23CS001).',showReg:true},
+  librarian:{lbl:'Librarian Login',sub:'Sign in with your staff email and password.',showReg:false},
+  admin:{lbl:'Admin Login',sub:'Sign in with your administrator credentials.',showReg:false},
+};
+
+let curRole='student';
+function setRole(role,btn){
+  curRole=role;
+  document.querySelectorAll('.rtab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const info=ROLE_INFO[role];
+  document.getElementById('role-lbl').textContent=info.lbl;
+  document.getElementById('role-sub').textContent=info.sub;
+  document.getElementById('reg-link').style.display=info.showReg?'':'none';
+  document.getElementById('id-hint').textContent=role==='student'?'Students can use roll number (e.g. Y23CS001) or email':'Enter your staff email';
+  renderDemos();
+  document.getElementById('lid').value='';document.getElementById('lpwd').value='';
+}
+function setRoleByName(role){
+  const tabs=document.querySelectorAll('.rtab');
+  const idx={student:0,librarian:1,admin:2}[role]||0;
+  setRole(role,tabs[idx]);
+}
+function renderDemos(){
+  document.getElementById('demo-panel').innerHTML=DEMOS[curRole].map(d=>`
+    <div class="demo-row" onclick="fill('${d.id}','${d.pw}')">
+      <div><div class="demo-role">${d.role}</div><div class="demo-cred">${d.id} / ${d.pw}</div></div>
+      <div class="demo-fill">Fill →</div>
+    </div>`).join('');
+}
+function fill(id,pw){document.getElementById('lid').value=id;document.getElementById('lpwd').value=pw;document.getElementById('lerr').style.display='none'}
+function togglePw(){const el=document.getElementById('lpwd');el.type=el.type==='password'?'text':'password'}
+function doLogin(){
+  const id=document.getElementById('lid').value.trim();
+  const pw=document.getElementById('lpwd').value;
+  const err=document.getElementById('lerr');
+  const btn=document.getElementById('lbtn');
+  if(!id||!pw){Toast.warn('Missing fields','Please enter your credentials');return}
+  err.style.display='none';btn.disabled=true;btn.textContent='Signing in…';
+  setTimeout(()=>{
+    const u=DB.auth.login(id,pw);
+    if(u){
+      // verify correct role
+      if(u.role!==curRole&&curRole!=='admin'||u.role!==curRole){
+        if(u.role!==curRole){err.style.display='block';err.textContent=`This account is a ${u.role}. Please use the ${u.role} tab.`;btn.disabled=false;btn.textContent='Sign In';return}
+      }
+      Toast.ok('Welcome, '+u.name.split(' ')[0]+'!','Redirecting…');
+      const r={admin:'../admin/dashboard.html',librarian:'../librarian/dashboard.html',student:'../student/dashboard.html'};
+      setTimeout(()=>location.href=r[u.role],800);
+    }else{err.style.display='block';err.textContent='Incorrect credentials. Please try again.';btn.disabled=false;btn.textContent='Sign In'}
+  },500);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+renderDemos();
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-role="student">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borrowed Books — UniLibrary</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="app-sb" style="display:flex;flex-direction:column">
+  <div class="sb-logo" style="padding:16px 16px 14px">
+    <div class="sb-logo-icon" style="background:#1E3A8A"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <span class="sb-logo-name">UniLibrary</span>
+  </div>
+  <nav class="sb-nav" style="flex:1;overflow-y:auto"><div class='sb-sec'>Navigation</div><a class="nav-a" href="../student/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></svg>Dashboard</a><a class="nav-a" href="../student/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>Search Books</a><a class="nav-a on" href="../student/borrowed.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/></svg>Borrowed Books</a><a class="nav-a" href="../student/reservations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>Reservations</a><a class="nav-a" href="../student/requests.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>My Requests</a><a class="nav-a" href="../student/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>My Profile</a></nav>
+    <div class="sb-signout-wrap">
+    <button class="sb-signout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+    <div class="sb-vol-txt">842,109 Volumes Available</div>
+  </div>
+</aside><div class="sb-ov" id="sb-ov"></div>
+<div class="main">
+  <header class="topbar">
+  <div class="tb-l">
+    <button class="tb-toggle" onclick="Sidebar.toggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav class="breadcrumb"><span>Library</span><span class="bc-sep">›</span><span class="bc-cur">Borrowed Books</span></nav>
+  </div>
+  <div class="tb-r">
+    <div class="tb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Search books, students…" id="tb-si"><span class="tb-kbd">⌘K</span></div>
+    <button class="tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="17" height="17"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+    <button class="tb-av" id="tb-init" onclick="location.href='profile.html'" title="My Profile">A</button>
+  </div>
+</header>
+
+  <div class="page fade">
+    <div class="pg-hd">
+      <div><h1 class="pg-title">Borrowed Books</h1><p class="pg-sub" id="sub">Loading…</p></div>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Book</th><th>Shelf</th><th>Borrowed</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="../assets/js/db.js">
+document.getElementById('tb-si')?.addEventListener('keydown',function(e){if(e.key==='Enter'&&this.value)location.href='../student/search.html?q='+encodeURIComponent(this.value)});
+</script>
+<script src="../assets/js/ui.js"></script>
+<script>
+const S=setupPage('student');
+if(S){
+  const loans=DB.loans.forStudent(S.id);
+  document.getElementById('sub').textContent=`You have ${loans.length} of ${DB.students.find(S.id)?.maxBooks||3} books currently borrowed.`;
+  document.getElementById('tbl-body').innerHTML=loans.length?loans.map(l=>{
+    const bk=DB.books.find(l.bookId);
+    const st=DB.loanStatus(l);
+    const od=DB.daysUntil(l.due);
+    return`<tr>
+      <td>
+        <div class="flex ai-c g3">
+          <div style="width:32px;height:40px;background:var(--Pbg);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--P)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          </div>
+          <div><div class="td-main">${bk?.title||'—'}</div><div class="td-sub">${bk?.author||''}</div></div>
+        </div>
+      </td>
+      <td style="color:var(--tm);font-size:13.5px">${bk?.shelf||'—'}</td>
+      <td style="font-size:13.5px;color:var(--tm)">${DB.fmtDate(l.borrowed)}</td>
+      <td>
+        <div style="font-size:13.5px">${DB.fmtDate(l.due)}</div>
+        ${od<0?`<div class="fine-red" style="font-size:12px">Fine: ₹${Math.abs(od)*5}.00</div>`:''}
+      </td>
+      <td><span class="badge ${st.cls}">${st.label}</span></td>
+      <td>
+        <div class="flex g2">
+          ${!l.renewed&&od>3?`<button class="btn btn-o btn-sm" onclick="doRenew('${l.id}','${(bk?.title||'').replace(/'/g,"\\'")}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.67"/></svg>Renew</button>`:''}
+        </div>
+      </td>
+    </tr>`;
+  }).join(''):`<tr><td colspan="6"><div class="empty"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><h3>No books borrowed</h3><p>Browse the catalog to borrow books</p></div></td></tr>`;
+}
+function doRenew(id,title){
+  Modal.confirm('Renew Book',`Renew <strong>"${title}"</strong> for another 14 days?`,
+    ()=>{DB.loans.renew(id);Toast.ok('Renewed!','Loan extended by 14 days');location.reload()},'Renew','btn-p');
+}
+</script>
+</body>
+</html>

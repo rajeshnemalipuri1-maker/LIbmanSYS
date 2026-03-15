@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-role="librarian">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — UniLibrary</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="app-sb" style="display:flex;flex-direction:column">
+  <div class="sb-logo" style="padding:16px 16px 14px">
+    <div class="sb-logo-icon" style="background:#065F46"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <span class="sb-logo-name">UniLibrary</span>
+  </div>
+  <nav class="sb-nav" style="flex:1;overflow-y:auto">
+    <div class="sb-sec">Operations</div>
+    <a class="nav-a on" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a>
+    <a class="nav-a" href="issue.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Issue Book</a>
+    <a class="nav-a" href="returns.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.67"/></svg>Return Book</a>
+    <a class="nav-a" href="requests.html" id="sb-req-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>Student Requests<span id="sb-req-badge" style="display:none;margin-left:auto;background:#EF4444;color:#fff;font-size:9.5px;font-weight:700;padding:1px 6px;border-radius:99px">0</span></a>
+    <a class="nav-a" href="overdue.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Overdue Books</a>
+    <div class="sb-sec">Catalog</div>
+    <a class="nav-a" href="../admin/catalog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Library Catalog</a>
+    <div class="sb-sec">Account</div>
+    <a class="nav-a" href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a>
+  </nav>
+  <div class="sb-signout-wrap">
+    <button class="sb-signout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+    <div class="sb-vol-txt">842,109 Volumes Available</div>
+  </div>
+</aside>
+<div class="sb-ov" id="sb-ov"></div>
+
+<div class="main">
+  <header class="topbar">
+    <div class="tb-l">
+      <button class="tb-toggle" onclick="Sidebar.toggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <nav class="breadcrumb"><span>Library</span><span class="bc-sep">›</span><span class="bc-cur">Dashboard</span></nav>
+    </div>
+    <div class="tb-r">
+      <div class="tb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Search books, students…" id="tb-si"><span class="tb-kbd">⌘K</span></div>
+      <button class="tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="17" height="17"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot" id="notif-dot" style="display:none"></span></button>
+      <button class="tb-av" id="tb-init" onclick="location.href='profile.html'" title="My Profile">L</button>
+    </div>
+  </header>
+
+  <div class="page fade">
+    <div class="pg-hd">
+      <div><h1 class="pg-title" id="greet">Dashboard</h1><p class="pg-sub">Manage daily library operations.</p></div>
+      <div class="pg-acts">
+        <a href="requests.html" class="btn btn-o">Requests <span id="hd-req-cnt" style="display:none;background:#EF4444;color:#fff;font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:4px"></span></a>
+        <a href="issue.html" class="btn btn-p">Issue Book</a>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="grid4 mb5" id="stat-cards"></div>
+
+    <!-- PENDING REQUESTS ALERT -->
+    <div id="req-alert" style="margin-bottom:18px"></div>
+
+    <!-- MAIN GRID -->
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <!-- Pending Requests -->
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-hd-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+              Pending Student Requests
+            </div>
+            <a class="btn btn-ghost btn-sm" href="requests.html">View All →</a>
+          </div>
+          <div id="req-list"></div>
+        </div>
+        <!-- Recent Loans -->
+        <div class="card">
+          <div class="card-hd"><div class="card-hd-title">Recent Loans</div><a class="btn btn-ghost btn-sm" href="returns.html">Manage</a></div>
+          <div id="loans-list"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <!-- Overdue -->
+        <div class="card">
+          <div class="card-hd"><div class="card-hd-title">Overdue Alert</div><a class="btn btn-ghost btn-sm" href="overdue.html">View All</a></div>
+          <div id="od-list"></div>
+        </div>
+        <!-- Quick Actions -->
+        <div class="card">
+          <div class="card-hd"><div class="card-hd-title">Quick Actions</div></div>
+          <div class="card-bd" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <a class="btn btn-s btn-full" href="issue.html">Issue Book</a>
+            <a class="btn btn-o btn-full" href="returns.html">Return Book</a>
+            <a class="btn btn-o btn-full" href="requests.html">Requests</a>
+            <a class="btn btn-o btn-full" href="overdue.html">Overdue</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="../assets/js/db.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script>
+const S = setupPage('librarian');
+if (S) {
+  const hr = new Date().getHours();
+  document.getElementById('greet').textContent = `${hr<12?'Good morning':hr<17?'Good afternoon':'Good evening'}, ${S.name.split(' ')[0]}`;
+
+  const stats = DB.stats();
+  const loans = DB.loans.active();
+  const od = DB.loans.overdue();
+  const pendingReqs = DB.reservations.all().filter(r => r.status === 'in_queue' || r.status === 'pending');
+
+  // Badge count everywhere
+  if (pendingReqs.length > 0) {
+    const b1 = document.getElementById('sb-req-badge');
+    const b2 = document.getElementById('hd-req-cnt');
+    if (b1) { b1.textContent = pendingReqs.length; b1.style.display = 'inline'; }
+    if (b2) { b2.textContent = pendingReqs.length; b2.style.display = 'inline'; }
+    document.getElementById('notif-dot').style.display = 'block';
+  }
+
+  // STAT CARDS
+  const cards = [
+    { lbl: 'Pending Requests', val: pendingReqs.length, ic: 'ic-amber', svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>' },
+    { lbl: 'Active Loans', val: loans.length, ic: 'ic-blue', svg: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>' },
+    { lbl: 'Overdue Books', val: od.length, ic: 'ic-red', svg: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>' },
+    { lbl: 'Available Books', val: stats.available, ic: 'ic-green', svg: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' },
+  ];
+  document.getElementById('stat-cards').innerHTML = cards.map(c =>
+    `<div class="sc"><div class="sc-l"><div class="sc-label">${c.lbl}</div><div class="sc-val">${c.val}</div></div><div class="sc-icon ${c.ic}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${c.svg}</svg></div></div>`
+  ).join('');
+
+  // ALERT BANNER
+  if (pendingReqs.length > 0) {
+    document.getElementById('req-alert').innerHTML = `<div style="display:flex;align-items:center;gap:12px;padding:13px 18px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--r);font-size:13.5px;color:#92400E">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
+      <span><strong>${pendingReqs.length} student request${pendingReqs.length>1?'s':''}</strong> waiting for your review.</span>
+      <a href="requests.html" class="btn btn-sm" style="margin-left:auto;background:#D97706;color:#fff;border-color:#D97706;flex-shrink:0">Review All →</a>
+    </div>`;
+  }
+
+  // PENDING REQUESTS LIST
+  document.getElementById('req-list').innerHTML = pendingReqs.length
+    ? pendingReqs.slice(0, 5).map(r => {
+        const bk = DB.books.find(r.bookId);
+        const stu = DB.students.find(r.studentId);
+        return `<div class="req-row">
+          <img src="${DB.books.img(r.bookId)}" style="width:38px;height:48px;object-fit:cover;border-radius:4px;flex-shrink:0;border:1px solid var(--border)" onerror="this.style.display='none'">
+          <div style="flex:1;min-width:0">
+            <div style="font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${bk?.title||'—'}</div>
+            <div style="font-size:12px;color:var(--tm)">${stu?.name||'—'} <span style="font-family:monospace;color:var(--tl);font-size:11px">${stu?.roll||''}</span></div>
+            <div style="font-size:11.5px;color:var(--tl);margin-top:2px">${DB.fmtDate(r.date)} · ${bk?.available>0?`<span style="color:#15803D">${bk.available} copies available</span>`:'<span style="color:#92400E">Not available</span>'}</div>
+            ${r.note||r.studentNote?`<div style="font-size:11px;color:var(--tm);margin-top:3px;font-style:italic">"${r.note||r.studentNote}"</div>`:''}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+            <button class="btn btn-p btn-sm" style="padding:4px 10px;font-size:12px" onclick="quickApprove('${r.id}','${(bk?.shelf||'').replace(/'/g,"\\'")}')">✓ Approve</button>
+            <button class="btn btn-o btn-sm" style="padding:4px 10px;font-size:12px;color:var(--Rt);border-color:var(--Rt)" onclick="quickReject('${r.id}')">✕ Reject</button>
+          </div>
+        </div>`;
+      }).join('') + (pendingReqs.length > 5 ? `<div style="padding:12px 20px;text-align:center;border-top:1px solid var(--border-l)"><a href="requests.html" style="font-size:13px;color:var(--P);font-weight:600">+ ${pendingReqs.length - 5} more — View All →</a></div>` : '')
+    : `<div class="empty" style="padding:28px"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><h3>No pending requests</h3><p>All student requests have been processed</p></div>`;
+
+  // RECENT LOANS
+  document.getElementById('loans-list').innerHTML = loans.slice(0, 5).map(l => {
+    const bk = DB.books.find(l.bookId); const stu = DB.students.find(l.studentId); const status = DB.loanStatus(l);
+    return `<div class="loan-row"><div class="loan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div><div class="f1 mn0"><div class="td-main trunc">${bk?.title||'—'}</div><div class="td-sub">${stu?.name||'—'} · ${stu?.roll||''}</div></div><span class="badge ${status.cls}">${status.label}</span></div>`;
+  }).join('') || '<div class="empty" style="padding:20px"><h3>No active loans</h3></div>';
+
+  // OVERDUE
+  document.getElementById('od-list').innerHTML = od.length
+    ? od.slice(0, 4).map(l => {
+        const bk = DB.books.find(l.bookId); const stu = DB.students.find(l.studentId);
+        const d = Math.abs(DB.daysUntil(l.due));
+        return `<div class="loan-row"><div class="f1 mn0"><div class="td-main trunc">${bk?.title||'—'}</div><div class="td-sub">${stu?.name||'—'} · ${d}d overdue · ₹${d*DB.cfg.get().finePerDay}</div></div><button class="btn btn-red btn-sm" onclick="doReturn('${l.id}','${(bk?.title||'').replace(/'/g,"\\'")}')">Return</button></div>`;
+      }).join('')
+    : `<div class="empty" style="padding:20px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><h3>No overdue books</h3></div>`;
+}
+
+function quickApprove(id, shelf) {
+  const reqs = JSON.parse(localStorage.getItem('ul_rv') || '[]');
+  const idx = reqs.findIndex(r => r.id === id);
+  if (idx >= 0) {
+    const d = new Date(); d.setDate(d.getDate() + 1);
+    reqs[idx].status = 'ready';
+    reqs[idx].lbNote = shelf ? `Book is ready at Shelf ${shelf}. Please collect within 24 hours.` : 'Book is ready. Collect from the library counter.';
+    reqs[idx].pickup_by = d.toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}) + ' 5:00 PM';
+    reqs[idx].queue = 0;
+    localStorage.setItem('ul_rv', JSON.stringify(reqs));
+  }
+  Toast.ok('Approved!', 'Student will be notified to collect the book'); location.reload();
+}
+function quickReject(id) {
+  const reqs = JSON.parse(localStorage.getItem('ul_rv') || '[]');
+  const idx = reqs.findIndex(r => r.id === id);
+  if (idx >= 0) { reqs[idx].status = 'cancelled'; reqs[idx].lbNote = 'Request rejected. Please try again later.'; localStorage.setItem('ul_rv', JSON.stringify(reqs)); }
+  Toast.info('Rejected', 'Request rejected'); location.reload();
+}
+function doReturn(id, title) {
+  Modal.confirm('Mark Returned', `Mark "<strong>${title}</strong>" as returned?`, () => { DB.loans.return(id); Toast.ok('Returned!', title + ' returned'); location.reload(); }, 'Confirm', 'btn-green');
+}
+
+document.getElementById('tb-si')?.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value) location.href = '../student/search.html'; });
+</script>
+</body>
+</html>

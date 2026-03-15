@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-role="admin">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Profile — UniLibrary</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.prof-cover{height:160px;background:linear-gradient(135deg,#1E3A8A 0%,#1e40af 100%);border-radius:var(--rl) var(--rl) 0 0;position:relative;overflow:hidden}
+.prof-cover-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 25% 50%,rgba(255,255,255,.07),transparent 50%),radial-gradient(circle at 75% 25%,rgba(255,255,255,.05),transparent 40%)}
+.prof-av-wrap{position:absolute;bottom:-38px;left:28px;width:76px;height:76px;border-radius:50%;background:var(--P);border:4px solid var(--white);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;box-shadow:var(--sh2)}
+.prof-stats-row{display:flex;border-bottom:1px solid var(--border-l)}
+.prof-stat{flex:1;text-align:center;padding:16px 0;border-right:1px solid var(--border-l)}
+.prof-stat:last-child{border-right:none}
+.prof-stat-val{font-size:22px;font-weight:700;color:var(--text);line-height:1}
+.prof-stat-lbl{font-size:11.5px;color:var(--tl);margin-top:3px}
+.detail-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border-l)}
+.detail-row:last-child{border-bottom:none}
+.detail-icon{width:34px;height:34px;background:var(--bg);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.detail-icon svg{width:16px;height:16px;fill:none;stroke:var(--tm);stroke-width:1.75}
+.detail-lbl{font-size:11.5px;color:var(--tl);font-weight:500}
+.detail-val{font-size:13.5px;color:var(--text);font-weight:500;margin-top:1px}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="app-sb" style="display:flex;flex-direction:column">
+  <div class="sb-logo" style="padding:16px 16px 14px">
+    <div class="sb-logo-icon" style="background:#1E3A8A"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <span class="sb-logo-name">UniLibrary</span>
+  </div>
+  <nav class="sb-nav" style="flex:1;overflow-y:auto"><div class='sb-sec'>Overview</div><a class="nav-a" href="../admin/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></svg>Dashboard</a><a class="nav-a" href="../student/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>Search Books</a><div class='sb-sec'>Management</div><a class="nav-a" href="../admin/catalog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>Library Catalog</a><a class="nav-a" href="../admin/students.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/></svg>Students</a><a class="nav-a" href="../admin/reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M3 3v18h18'/><path d='m19 9-5 5-4-4-3 3'/></svg>Reports</a><a class="nav-a" href="../admin/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='3'/><path d='M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83'/></svg>Settings</a><div class='sb-sec'>Account</div><a class="nav-a on" href="../admin/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>My Profile</a></nav>
+    <div class="sb-signout-wrap">
+    <button class="sb-signout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+    <div class="sb-vol-txt">842,109 Volumes Available</div>
+  </div>
+</aside><div class="sb-ov" id="sb-ov"></div>
+<div class="main">
+  <header class="topbar">
+  <div class="tb-l">
+    <button class="tb-toggle" onclick="Sidebar.toggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav class="breadcrumb"><span>Library</span><span class="bc-sep">›</span><span class="bc-cur">My Profile</span></nav>
+  </div>
+  <div class="tb-r">
+    <div class="tb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Search books, students…" id="tb-si"><span class="tb-kbd">⌘K</span></div>
+    <button class="tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="17" height="17"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+    <button class="tb-av" id="tb-init" onclick="location.href='profile.html'" title="My Profile">A</button>
+  </div>
+</header>
+  <div class="page fade">
+    <div class="pg-hd"><div><h1 class="pg-title">Admin Profile</h1><p class="pg-sub">Manage your administrator account.</p></div></div>
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="overflow:visible">
+          <div class="prof-cover"><div class="prof-cover-pattern"></div><div class="prof-av-wrap" id="prof-av">RK</div></div>
+          <div style="padding:52px 28px 20px;border-bottom:1px solid var(--border-l)">
+            <div class="flex jc-b ai-s">
+              <div><div style="font-size:20px;font-weight:700" id="prof-name">Admin</div><div style="font-size:12.5px;color:var(--tm);margin-top:3px" id="prof-email"></div><div style="margin-top:8px"><span class="badge b-primary">Administrator</span></div></div>
+              <button class="btn btn-p btn-sm" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out</button>
+            </div>
+          </div>
+          <div class="prof-stats-row" id="sys-stats"></div>
+        </div>
+        <div class="card"><div class="card-hd"><div class="card-hd-title">Account Details</div></div><div class="card-bd" id="details"></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card"><div class="card-hd"><div class="card-hd-title">System Overview</div></div><div class="card-bd" id="sys-ov"></div></div>
+        <div class="card"><div class="card-hd"><div class="card-hd-title">Change Password</div></div><div class="card-bd">
+          <div class="fg"><label class="fl">Current Password</label><input type="password" id="pw-cur" class="fi" placeholder="••••••••"></div>
+          <div class="fg"><label class="fl">New Password</label><input type="password" id="pw-new" class="fi" placeholder="Min. 6 characters"></div>
+          <div class="fg" style="margin-bottom:0"><label class="fl">Confirm</label><input type="password" id="pw-con" class="fi" placeholder="Repeat"></div>
+          <button class="btn btn-p btn-full mt4" onclick="chgPw()">Update Password</button>
+        </div></div>
+        <div class="card"><div class="card-hd"><div class="card-hd-title">Danger Zone</div></div><div class="card-bd">
+          <p style="font-size:13px;color:var(--tm);margin-bottom:12px">Reset all library data to factory defaults. This will clear all loans, reservations, and student data.</p>
+          <button class="btn btn-red btn-sm" onclick="Modal.confirm('Reset System','This will permanently reset ALL library data. Are you absolutely sure?',()=>DB.reset(),'Reset Everything','btn-red')">Reset All Data</button>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script src="../assets/js/db.js">
+document.getElementById('tb-si')?.addEventListener('keydown',function(e){if(e.key==='Enter'&&this.value)location.href='../student/search.html?q='+encodeURIComponent(this.value)});
+</script><script src="../assets/js/ui.js"></script>
+<script>
+const S=setupPage('admin');
+if(S){
+  const admins=JSON.parse(localStorage.getItem('ul_ad')||'[]');
+  const u=admins.find(a=>a.id===S.id)||admins[0];
+  const initials=S.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('prof-av').textContent=initials;
+  document.getElementById('tb-init').textContent=initials;
+  document.getElementById('sb-uname').textContent=S.name;
+  document.getElementById('prof-name').textContent=S.name;
+  document.getElementById('prof-email').textContent=S.email;
+
+  const st=DB.stats();
+  document.getElementById('sys-stats').innerHTML=[{val:st.totalVolumes.toLocaleString('en-IN'),lbl:'Total Volumes'},{val:st.activeStudents,lbl:'Students'},{val:st.circulating,lbl:'Circulating'},{val:st.overdueCount,lbl:'Overdue'}]
+    .map(s=>`<div class="prof-stat"><div class="prof-stat-val">${s.val}</div><div class="prof-stat-lbl">${s.lbl}</div></div>`).join('');
+  document.getElementById('details').innerHTML=[
+    {ic:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',lbl:'Full Name',val:S.name},
+    {ic:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',lbl:'Email',val:S.email},
+    {ic:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 14"/>',lbl:'Phone',val:u?.phone||'—'},
+    {ic:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',lbl:'Department',val:u?.dept||'Library Administration'},
+    {ic:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',lbl:'Member Since',val:DB.fmtDate(u?.joined||'2018-06-01')},
+  ].map(d=>`<div class="detail-row"><div class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${d.ic}</svg></div><div><div class="detail-lbl">${d.lbl}</div><div class="detail-val">${d.val}</div></div></div>`).join('');
+  document.getElementById('sys-ov').innerHTML=[
+    {lbl:'Total Books in Catalog',val:DB.books.all().length},
+    {lbl:'Active Students',val:st.activeStudents+' / '+st.totalStudents},
+    {lbl:'Books Circulating',val:st.circulating},
+    {lbl:'Overdue Returns',val:st.overdueCount},
+    {lbl:'Outstanding Fines',val:'₹'+st.totalFines.toFixed(2)},
+    {lbl:'Pending Reservations',val:st.pendingReservations},
+  ].map(r=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border-l);font-size:13.5px"><span style="color:var(--tm)">${r.lbl}</span><span style="font-weight:700">${r.val}</span></div>`).join('');
+}
+function chgPw(){
+  const cur=document.getElementById('pw-cur').value,nw=document.getElementById('pw-new').value,con=document.getElementById('pw-con').value;
+  if(!cur||!nw||!con){Toast.warn('Missing','Fill all fields');return}
+  const admins=JSON.parse(localStorage.getItem('ul_ad')||'[]');
+  const i=admins.findIndex(a=>a.id===S.id);
+  if(i<0||admins[i].pass!==cur){Toast.err('Wrong password','Current password incorrect');return}
+  if(nw!==con){Toast.err('Mismatch','New passwords do not match');return}
+  admins[i].pass=nw;localStorage.setItem('ul_ad',JSON.stringify(admins));
+  Toast.ok('Password changed!','Updated successfully');
+  ['pw-cur','pw-new','pw-con'].forEach(id=>document.getElementById(id).value='');
+}
+</script>
+</body></html>

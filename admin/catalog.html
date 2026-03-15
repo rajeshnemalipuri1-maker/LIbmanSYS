@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-role="admin">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Library Catalog — UniLibrary</title><link rel="stylesheet" href="../assets/css/style.css"></head>
+<body><div class="layout">
+<aside class="sidebar" id="app-sb" style="display:flex;flex-direction:column">
+  <div class="sb-logo" style="padding:16px 16px 14px">
+    <div class="sb-logo-icon" style="background:#1E3A8A"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <span class="sb-logo-name">UniLibrary</span>
+  </div>
+  <nav class="sb-nav" style="flex:1;overflow-y:auto"><div class='sb-sec'>Overview</div><a class="nav-a" href="../admin/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></svg>Dashboard</a><a class="nav-a" href="../student/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>Search Books</a><div class='sb-sec'>Management</div><a class="nav-a on" href="../admin/catalog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>Library Catalog</a><a class="nav-a" href="../admin/students.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/></svg>Students</a><a class="nav-a" href="../admin/reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M3 3v18h18'/><path d='m19 9-5 5-4-4-3 3'/></svg>Reports</a><a class="nav-a" href="../admin/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='3'/><path d='M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83'/></svg>Settings</a><div class='sb-sec'>Account</div><a class="nav-a" href="../admin/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>My Profile</a></nav>
+    <div class="sb-signout-wrap">
+    <button class="sb-signout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+    <div class="sb-vol-txt">842,109 Volumes Available</div>
+  </div>
+</aside><div class="sb-ov" id="sb-ov"></div>
+<div class="main">
+<header class="topbar">
+  <div class="tb-l">
+    <button class="tb-toggle" onclick="Sidebar.toggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav class="breadcrumb"><span>Library</span><span class="bc-sep">›</span><span class="bc-cur">Library Catalog</span></nav>
+  </div>
+  <div class="tb-r">
+    <div class="tb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Search books, students…" id="tb-si"><span class="tb-kbd">⌘K</span></div>
+    <button class="tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="17" height="17"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+    <button class="tb-av" id="tb-init" onclick="location.href='profile.html'" title="My Profile">A</button>
+  </div>
+</header>
+<div class="page fade">
+<div class="pg-hd"><div><h1 class="pg-title">Library Catalog</h1><p class="pg-sub">Manage inventory and book records.</p></div><div class="pg-acts"><button class="btn btn-o" onclick="Toast.info('Export','Downloading...')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</button><button class="btn btn-p" onclick="showAddBook()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Book</button></div></div>
+<input class="fi" id="srch" placeholder="Filter catalog…" oninput="draw()" style="max-width:440px;margin-bottom:20px">
+<div class="card"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>ID</th><th>Title</th><th>ISBN</th><th>Category</th><th>Copies</th><th>Available</th><th>Actions</th></tr></thead><tbody id="cat-body"></tbody></table></div><div id="pag" class="pag"></div></div>
+</div></div></div>
+<script src="../assets/js/db.js"></script><script src="../assets/js/ui.js"></script>
+<script>
+document.getElementById('bc-cur').textContent='Library Catalog';
+document.getElementById('tb-si')?.addEventListener('keydown',e=>{if(e.key==='Enter')location.href='../student/search.html'});
+setupPage('admin');
+let page=1;const PER=10;
+function draw(){
+  const q=document.getElementById('srch').value;
+  const list=DB.books.search(q||null);
+  const slice=list.slice((page-1)*PER,page*PER);
+  document.getElementById('cat-body').innerHTML=slice.map(b=>`<tr>
+    <td><span style="font-family:monospace;font-size:12px;color:var(--tm)">${b.id}</span></td>
+    <td><div class="td-main">${b.title}</div><div class="td-sub">${b.author}</div></td>
+    <td style="font-size:12px;color:var(--tm);font-family:monospace">${b.isbn}</td>
+    <td><span class="badge ${DB.catClass(b.category)}" style="border-radius:6px;font-size:11.5px">${b.category}</span></td>
+    <td style="font-weight:600;text-align:center">${b.copies}</td>
+    <td style="text-align:center"><span class="circ ${b.available===0?'red':b.available<3?'amber':'green'}">${b.available}</span></td>
+    <td><button class="btn btn-o btn-sm" onclick="editBook('${b.id}')">Edit</button></td>
+  </tr>`).join('');
+  const pages=Math.ceil(list.length/PER)||1;
+  const p=document.getElementById('pag');
+  let btns=`<span class="pag-info">Showing ${(page-1)*PER+1}–${Math.min(page*PER,list.length)} of ${list.length}</span><div class="pag-btns"><button class="pb" ${page===1?'disabled':''} onclick="page--;draw()">‹</button>`;
+  for(let i=1;i<=Math.min(pages,6);i++) btns+=`<button class="pb ${i===page?'on':''}" onclick="page=${i};draw()">${i}</button>`;
+  p.innerHTML=btns+`<button class="pb" ${page>=pages?'disabled':''} onclick="page++;draw()">›</button></div>`;
+}
+function showAddBook(bk=null){
+  const cats=['Computer Science','AI & ML','Design','Business','Science','History','Literature','Mathematics','Self Help','Psychology','Philosophy'];
+  Modal.show(bk?'Edit Book':'Add New Book',`
+    <div class="fr2"><div class="fg"><label class="fl">Title *</label><input id="f-title" class="fi" value="${bk?.title||''}" placeholder="Book title"></div><div class="fg"><label class="fl">Author *</label><input id="f-author" class="fi" value="${bk?.author||''}" placeholder="Author name"></div></div>
+    <div class="fr2"><div class="fg"><label class="fl">ISBN</label><input id="f-isbn" class="fi" value="${bk?.isbn||''}" placeholder="978-..."></div><div class="fg"><label class="fl">Category *</label><select id="f-cat" class="fi">${cats.map(c=>`<option ${bk?.category===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
+    <div class="fr2"><div class="fg"><label class="fl">Shelf</label><input id="f-shelf" class="fi" value="${bk?.shelf||''}" placeholder="4A-12"></div><div class="fg"><label class="fl">Total Copies *</label><input id="f-copies" class="fi" type="number" value="${bk?.copies||1}" min="1"></div></div>
+    <div class="fr2"><div class="fg"><label class="fl">Publisher</label><input id="f-pub" class="fi" value="${bk?.publisher||''}"></div><div class="fg"><label class="fl">Year</label><input id="f-yr" class="fi" type="number" value="${bk?.year||2024}"></div></div>
+    <div class="fg"><label class="fl">Description</label><textarea id="f-desc" class="fi">${bk?.desc||''}</textarea></div>`,
+    `<button class="btn btn-o" onclick="Modal.hide()">Cancel</button><button class="btn btn-p" onclick="saveBook(${bk?`'${bk.id}'`:null})">${bk?'Save Changes':'Add Book'}</button>`,true);
+}
+function saveBook(id){
+  const d={title:document.getElementById('f-title').value.trim(),author:document.getElementById('f-author').value.trim(),isbn:document.getElementById('f-isbn').value.trim(),category:document.getElementById('f-cat').value,shelf:document.getElementById('f-shelf').value.trim(),copies:+document.getElementById('f-copies').value,publisher:document.getElementById('f-pub').value.trim(),year:+document.getElementById('f-yr').value,desc:document.getElementById('f-desc').value.trim()};
+  if(!d.title||!d.author){Toast.warn('Missing','Title and author required');return}
+  if(id){DB.books.update(id,d);Toast.ok('Updated!',d.title+' updated')}else{DB.books.add(d);Toast.ok('Added!',d.title+' added to catalog')}
+  Modal.hide();draw();
+}
+function editBook(id){showAddBook(DB.books.find(id))}
+draw();
+</script></body></html>

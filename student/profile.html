@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-role="student">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Profile — UniLibrary</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>
+.prof-cover{height:160px;background:linear-gradient(135deg,var(--P) 0%,#1e40af 100%);border-radius:var(--rl) var(--rl) 0 0;position:relative;overflow:hidden}
+.prof-cover-pattern{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(255,255,255,.07) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(255,255,255,.05) 0%,transparent 40%)}
+.prof-av-wrap{position:absolute;bottom:-38px;left:28px;width:76px;height:76px;border-radius:50%;background:var(--P);border:4px solid var(--white);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;box-shadow:var(--sh2)}
+.prof-header-info{padding:52px 28px 20px;border-bottom:1px solid var(--border-l)}
+.prof-name{font-size:20px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.prof-roll{font-family:monospace;font-size:12.5px;color:var(--tm);margin-top:3px}
+.prof-branch{font-size:13px;color:var(--tm);margin-top:2px}
+.prof-status-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.prof-stats-row{display:flex;border-bottom:1px solid var(--border-l)}
+.prof-stat{flex:1;text-align:center;padding:16px 0;border-right:1px solid var(--border-l)}
+.prof-stat:last-child{border-right:none}
+.prof-stat-val{font-size:22px;font-weight:700;color:var(--text);line-height:1}
+.prof-stat-lbl{font-size:11.5px;color:var(--tl);margin-top:3px}
+.detail-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--border-l)}
+.detail-row:last-child{border-bottom:none}
+.detail-icon{width:34px;height:34px;background:var(--bg);border-radius:var(--rs);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.detail-icon svg{width:16px;height:16px;fill:none;stroke:var(--tm);stroke-width:1.75}
+.detail-lbl{font-size:11.5px;color:var(--tl);font-weight:500}
+.detail-val{font-size:13.5px;color:var(--text);font-weight:500;margin-top:1px}
+.loan-hist-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-l)}
+.loan-hist-row:last-child{border-bottom:none}
+.loan-hist-icon{width:36px;height:44px;background:var(--Pbg);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.loan-hist-icon svg{width:17px;height:17px;fill:none;stroke:var(--P);stroke-width:1.75}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="app-sb" style="display:flex;flex-direction:column">
+  <div class="sb-logo" style="padding:16px 16px 14px">
+    <div class="sb-logo-icon" style="background:#1E3A8A"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <span class="sb-logo-name">UniLibrary</span>
+  </div>
+  <nav class="sb-nav" style="flex:1;overflow-y:auto"><div class='sb-sec'>Navigation</div><a class="nav-a" href="../student/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></svg>Dashboard</a><a class="nav-a" href="../student/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>Search Books</a><a class="nav-a" href="../student/borrowed.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/></svg>Borrowed Books</a><a class="nav-a" href="../student/reservations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>Reservations</a><a class="nav-a on" href="../student/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>My Profile</a></nav>
+    <div class="sb-signout-wrap">
+    <button class="sb-signout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+    <div class="sb-vol-txt">842,109 Volumes Available</div>
+  </div>
+</aside><div class="sb-ov" id="sb-ov"></div>
+
+<div class="main">
+  <header class="topbar">
+  <div class="tb-l">
+    <button class="tb-toggle" onclick="Sidebar.toggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav class="breadcrumb"><span>Library</span><span class="bc-sep">›</span><span class="bc-cur">My Profile</span></nav>
+  </div>
+  <div class="tb-r">
+    <div class="tb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Search books, students…" id="tb-si"><span class="tb-kbd">⌘K</span></div>
+    <button class="tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="17" height="17"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+    <button class="tb-av" id="tb-init" onclick="location.href='profile.html'" title="My Profile">A</button>
+  </div>
+</header>
+
+  <div class="page fade">
+    <div class="pg-hd">
+      <div><h1 class="pg-title">My Profile</h1><p class="pg-sub">View and manage your library account.</p></div>
+      <button class="btn btn-o" onclick="showEditModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit Profile</button>
+    </div>
+
+    <div class="grid-21" style="display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start">
+      <!-- LEFT: Profile Card -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- Profile Cover + Info -->
+        <div class="card" style="overflow:visible">
+          <div class="prof-cover">
+            <div class="prof-cover-pattern"></div>
+            <div class="prof-av-wrap" id="prof-av">AM</div>
+          </div>
+          <div class="prof-header-info">
+            <div class="flex jc-b ai-s">
+              <div>
+                <div class="prof-name" id="prof-name">Loading…</div>
+                <div class="prof-roll" id="prof-roll"></div>
+                <div class="prof-branch" id="prof-branch"></div>
+                <div class="prof-status-row" id="prof-status-row"></div>
+              </div>
+              <button class="btn btn-p btn-sm" onclick="logout()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sign Out
+              </button>
+            </div>
+          </div>
+
+          <!-- Stats row -->
+          <div class="prof-stats-row" id="prof-stats-row"></div>
+        </div>
+
+        <!-- Personal Details -->
+        <div class="card">
+          <div class="card-hd"><div class="card-hd-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Personal Details</div></div>
+          <div class="card-bd" id="personal-details"></div>
+        </div>
+
+        <!-- Library Terms -->
+        <div class="card">
+          <div class="card-hd"><div class="card-hd-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h6M3 15h6"/></svg>Library Terms & Conditions</div></div>
+          <div class="card-bd">
+            <div class="terms-box">
+              <div class="term-item"><span class="term-n">1.</span>Maximum 3 books borrowed simultaneously.</div>
+              <div class="term-item"><span class="term-n">2.</span>Books must be returned within 14 days of borrowing.</div>
+              <div class="term-item"><span class="term-n">3.</span>Late returns incur a ₹5 per day fine.</div>
+              <div class="term-item"><span class="term-n">4.</span>One renewal allowed if no other reservations exist.</div>
+              <div class="term-item"><span class="term-n">5.</span>Lost or damaged books must be fully paid for.</div>
+              <div class="term-item"><span class="term-n">6.</span>Library silence and discipline must be maintained.</div>
+              <div class="term-item"><span class="term-n">7.</span>Repeated violations may result in account suspension.</div>
+              <div class="term-item"><span class="term-n">8.</span>Students must use valid university credentials only.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Activity + Current Loans -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+
+        <!-- Current Loans -->
+        <div class="card">
+          <div class="card-hd"><div class="card-hd-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>Active Loans</div><a href="borrowed.html" class="btn btn-ghost btn-sm">View All</a></div>
+          <div id="active-loans"></div>
+        </div>
+
+        <!-- Fine Summary -->
+        <div class="card" id="fine-card"></div>
+
+        <!-- Reservations -->
+        <div class="card">
+          <div class="card-hd"><div class="card-hd-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Active Reservations</div><a href="reservations.html" class="btn btn-ghost btn-sm">View All</a>
+    <a class="nav-a" href="requests.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>My Requests</a></div>
+          <div id="active-rvns"></div>
+        </div>
+
+        <!-- Change Password -->
+        <div class="card">
+          <div class="card-hd"><div class="card-hd-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Change Password</div></div>
+          <div class="card-bd">
+            <div class="fg"><label class="fl">Current Password</label><input type="password" id="pw-cur" class="fi" placeholder="••••••••"></div>
+            <div class="fg"><label class="fl">New Password</label><input type="password" id="pw-new" class="fi" placeholder="Min. 6 characters"></div>
+            <div class="fg" style="margin-bottom:0"><label class="fl">Confirm New Password</label><input type="password" id="pw-con" class="fi" placeholder="Repeat new password"></div>
+            <button class="btn btn-p btn-full mt4" onclick="changePassword()">Update Password</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="../assets/js/db.js">
+document.getElementById('tb-si')?.addEventListener('keydown',function(e){if(e.key==='Enter'&&this.value)location.href='../student/search.html?q='+encodeURIComponent(this.value)});
+</script>
+<script src="../assets/js/ui.js"></script>
+<script>
+const S = setupPage('student');
+if (S) {
+  const u = DB.students.find(S.id);
+  const loans = DB.loans.forStudent(S.id);
+  const allLoans = DB.loans.all().filter(l => l.studentId === S.id);
+  const rvns = DB.reservations.forStudent(S.id).filter(r => r.status !== 'cancelled' && r.status !== 'confirmed');
+  const myFines = loans.filter(l => l.fine > 0);
+  const totalFine = myFines.reduce((s, l) => s + l.fine, 0);
+
+  // Avatar initials + color
+  const initials = u.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  document.getElementById('prof-av').textContent = initials;
+  document.getElementById('tb-init').textContent = initials;
+  document.getElementById('sb-uname').textContent = u.name;
+
+  // Header info
+  document.getElementById('prof-name').textContent = u.name;
+  document.getElementById('prof-roll').textContent = u.roll || u.id;
+  document.getElementById('prof-branch').textContent = `${u.branch} · Year ${u.year}`;
+  document.getElementById('prof-status-row').innerHTML = `<span class="badge ${u.status === 'active' ? 'b-green' : 'b-red'}">${u.status === 'active' ? 'Active' : 'Suspended'}</span><span class="badge b-slate" style="margin-left:4px">Student</span>${totalFine > 0 ? `<span class="badge b-red" style="margin-left:4px">₹${totalFine} Fine</span>` : ''}`;
+
+  // Stats row
+  document.getElementById('prof-stats-row').innerHTML = [
+    { val: loans.length, lbl: 'Active Loans' },
+    { val: u.borrowed || allLoans.length, lbl: 'Total Borrowed' },
+    { val: rvns.length, lbl: 'Reservations' },
+    { val: totalFine > 0 ? '₹' + totalFine : '₹0', lbl: 'Fines' },
+  ].map(s => `<div class="prof-stat"><div class="prof-stat-val" style="${s.lbl === 'Fines' && totalFine > 0 ? 'color:var(--Rt)' : ''}">${s.val}</div><div class="prof-stat-lbl">${s.lbl}</div></div>`).join('');
+
+  // Personal Details
+  document.getElementById('personal-details').innerHTML = [
+    { icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>', lbl: 'Full Name', val: u.name },
+    { icon: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>', lbl: 'Email Address', val: u.email },
+    { icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>', lbl: 'Roll Number', val: `<span style="font-family:monospace;font-size:13px">${u.roll || '—'}</span>` },
+    { icon: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 14a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.51 3h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>', lbl: 'Phone', val: u.phone || '—' },
+    { icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>', lbl: 'Address / Hostel', val: u.addr || '—' },
+    { icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', lbl: 'Member Since', val: DB.fmtDate(u.joined) },
+  ].map(d => `<div class="detail-row"><div class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${d.icon}</svg></div><div><div class="detail-lbl">${d.lbl}</div><div class="detail-val">${d.val}</div></div></div>`).join('');
+
+  // Active Loans
+  document.getElementById('active-loans').innerHTML = loans.length ? loans.map(l => {
+    const bk = DB.books.find(l.bookId);
+    const st = DB.loanStatus(l);
+    const daysLeft = DB.daysUntil(l.due);
+    return `<div class="loan-hist-row">
+      <div class="loan-hist-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+      <div class="f1 mn0"><div class="td-main trunc">${bk?.title || '—'}</div><div class="td-sub">Due ${DB.fmtDate(l.due)} · ${daysLeft < 0 ? Math.abs(daysLeft) + 'd overdue' : daysLeft + 'd remaining'}</div></div>
+      <span class="badge ${st.cls}">${st.label}</span>
+    </div>`;
+  }).join('') : `<div class="empty" style="padding:24px"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><h3>No active loans</h3></div>`;
+
+  // Fines
+  const fineCard = document.getElementById('fine-card');
+  fineCard.innerHTML = `<div class="card-hd"><div class="card-hd-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Fine Summary</div></div><div class="card-bd">
+    ${totalFine > 0 ? `
+      <div style="background:var(--Rbg);border:1px solid var(--er-bd,#FECACA);border-radius:var(--r);padding:14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between">
+        <div><div style="font-size:12px;color:var(--Rt);font-weight:600;text-transform:uppercase;letter-spacing:.05em">Outstanding Fine</div><div style="font-size:26px;font-weight:700;color:var(--Rt)">₹${totalFine.toFixed(2)}</div></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--Rt)" stroke-width="1.5" width="36" height="36"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <p style="font-size:12.5px;color:var(--tm);margin-bottom:12px">Please pay your fine at the library counter or request a payment from the librarian.</p>
+      <button class="btn btn-red btn-sm" onclick="Toast.info('Payment','Please visit the library counter to pay your fine')">Pay at Counter</button>` :
+    `<div style="display:flex;align-items:center;gap:10px;color:var(--Gt)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span style="font-size:14px;font-weight:600">No outstanding fines!</span></div>`}
+  </div>`;
+
+  // Reservations
+  document.getElementById('active-rvns').innerHTML = rvns.length ? rvns.map(r => {
+    const bk = DB.books.find(r.bookId);
+    return `<div class="loan-hist-row">
+      <div class="loan-hist-icon" style="height:38px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <div class="f1 mn0"><div class="td-main trunc">${bk?.title || '—'}</div><div class="td-sub">${r.status === 'ready' ? 'Ready for pickup · ' + r.pickup_by : 'Queue position #' + r.queue}</div></div>
+      <span class="badge ${r.status === 'ready' ? 'b-green' : 'b-blue'}">${r.status === 'ready' ? 'READY' : 'IN QUEUE'}</span>
+    </div>`;
+  }).join('') : `<div class="empty" style="padding:20px"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><h3>No active reservations</h3></div>`;
+}
+
+function showEditModal() {
+  const u = DB.students.find(S.id);
+  Modal.show('Edit Profile', `
+    <div class="fr2">
+      <div class="fg"><label class="fl">Full Name</label><input id="e-name" class="fi" value="${u?.name || ''}"></div>
+      <div class="fg"><label class="fl">Phone</label><input id="e-phone" class="fi" value="${u?.phone || ''}"></div>
+    </div>
+    <div class="fg"><label class="fl">Address / Hostel</label><input id="e-addr" class="fi" value="${u?.addr || ''}"></div>
+    <div class="fg"><label class="fl">Email</label><input id="e-email" class="fi" type="email" value="${u?.email || ''}"></div>`,
+    `<button class="btn btn-o" onclick="Modal.hide()">Cancel</button>
+     <button class="btn btn-p" onclick="saveEdit()">Save Changes</button>`);
+}
+
+function saveEdit() {
+  const d = {
+    name: document.getElementById('e-name').value.trim(),
+    phone: document.getElementById('e-phone').value.trim(),
+    addr: document.getElementById('e-addr').value.trim(),
+    email: document.getElementById('e-email').value.trim(),
+  };
+  if (!d.name) { Toast.warn('Required', 'Name is required'); return; }
+  DB.students.update(S.id, d);
+  Modal.hide();
+  Toast.ok('Profile updated!', 'Your details have been saved');
+  setTimeout(() => location.reload(), 800);
+}
+
+function changePassword() {
+  const cur = document.getElementById('pw-cur').value;
+  const nw = document.getElementById('pw-new').value;
+  const con = document.getElementById('pw-con').value;
+  const u = DB.students.find(S.id);
+  if (!cur || !nw || !con) { Toast.warn('Missing fields', 'Please fill all password fields'); return; }
+  if (u?.pass !== cur) { Toast.err('Wrong password', 'Current password is incorrect'); return; }
+  if (nw !== con) { Toast.err('Mismatch', 'New passwords do not match'); return; }
+  if (nw.length < 6) { Toast.warn('Too short', 'Password must be at least 6 characters'); return; }
+  DB.students.update(S.id, { pass: nw });
+  Toast.ok('Password changed!', 'Your password has been updated');
+  document.getElementById('pw-cur').value = '';
+  document.getElementById('pw-new').value = '';
+  document.getElementById('pw-con').value = '';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-role="student">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Search Books — UniLibrary</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="app-sb" style="display:flex;flex-direction:column">
+  <div class="sb-logo" style="padding:16px 16px 14px">
+    <div class="sb-logo-icon" style="background:#1E3A8A"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <span class="sb-logo-name">UniLibrary</span>
+  </div>
+  <nav class="sb-nav" style="flex:1;overflow-y:auto"><div class='sb-sec'>Navigation</div><a class="nav-a" href="../student/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></svg>Dashboard</a><a class="nav-a on" href="../student/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>Search Books</a><a class="nav-a" href="../student/borrowed.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/></svg>Borrowed Books</a><a class="nav-a" href="../student/reservations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>Reservations</a><a class="nav-a" href="../student/requests.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>My Requests</a><a class="nav-a" href="../student/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>My Profile</a></nav>
+    <div class="sb-signout-wrap">
+    <button class="sb-signout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+    <div class="sb-vol-txt">842,109 Volumes Available</div>
+  </div>
+</aside><div class="sb-ov" id="sb-ov"></div>
+<div class="main">
+  <header class="topbar">
+  <div class="tb-l">
+    <button class="tb-toggle" onclick="Sidebar.toggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav class="breadcrumb"><span>Library</span><span class="bc-sep">›</span><span class="bc-cur">Search Books</span></nav>
+  </div>
+  <div class="tb-r">
+    <div class="tb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Search books, students…" id="tb-si"><span class="tb-kbd">⌘K</span></div>
+    <button class="tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="17" height="17"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+    <button class="tb-av" id="tb-init" onclick="location.href='profile.html'" title="My Profile">A</button>
+  </div>
+</header>
+
+  <div class="page fade">
+    <div class="pg-hd">
+      <div><h1 class="pg-title">Search Books</h1><p class="pg-sub">Browse the university collection of 842,109 volumes.</p></div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <div class="pg-search f1" style="max-width:600px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input placeholder="Search by title, author, ISBN…" id="srch" oninput="draw()">
+      </div>
+      <select class="fi" id="cat-f" style="width:160px;padding:8px 12px" onchange="draw()">
+        <option value="all">Status</option>
+        <option value="available">Available</option>
+        <option value="borrowed">Borrowed</option>
+      </select>
+      <select class="fi" id="stat-f" style="width:160px;padding:8px 12px" onchange="draw()">
+        <option value="all">Category</option>
+      </select>
+      <button class="btn btn-o" style="padding:8px 12px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      </button>
+    </div>
+
+    <div class="results-count" id="count" style="font-size:13.5px;color:var(--tm);margin-bottom:16px">Loading…</div>
+    <div class="books-grid" id="grid"></div>
+    <div id="pag-wrap" style="margin-top:20px;display:flex;justify-content:center;gap:4px"></div>
+  </div>
+</div>
+</div>
+
+<script src="../assets/js/db.js">
+document.getElementById('tb-si')?.addEventListener('keydown',function(e){if(e.key==='Enter'&&this.value)location.href='../student/search.html?q='+encodeURIComponent(this.value)});
+</script>
+<script src="../assets/js/ui.js"></script>
+<script>
+const S=setupPage('student');
+let page=1;const PER=12;
+// populate category filter
+DB.books.cats().slice(1).forEach(c=>{document.getElementById('stat-f').innerHTML+=`<option>${c}</option>`});
+
+function draw(){
+  const q=document.getElementById('srch').value||(document.getElementById('tb-srch')?.value||'');
+  const av=document.getElementById('cat-f').value;
+  const cat=document.getElementById('stat-f').value;
+  let list=DB.books.search(q,cat==='all'?null:cat);
+  if(av==='available') list=list.filter(b=>b.available>0);
+  if(av==='borrowed') list=list.filter(b=>b.available===0);
+  document.getElementById('count').textContent=`${list.length} results`;
+  const slice=list.slice((page-1)*PER,page*PER);
+  const myLoans=DB.loans.forStudent(S?.id||'');
+  const myRvns=DB.reservations.forStudent(S?.id||'');
+  document.getElementById('grid').innerHTML=slice.map(b=>{
+    const hasBk=myLoans.find(l=>l.bookId===b.id);
+    const hasRv=myRvns.find(r=>r.bookId===b.id&&r.status!=='cancelled');
+    const st=DB.bookStatus(b);
+    let btnCls='',btnTxt='';
+    if(hasBk){btnCls='na';btnTxt='Currently Borrowed'}
+    else if(hasRv){btnCls='wait';btnTxt='Reservation Active'}
+    else if(b.available>0){btnCls='avail';btnTxt='Borrow'}
+    else{btnCls='wait';btnTxt='Join Waitlist'}
+    return`<div class="bk-card" onmouseenter="startHover(event,'${b.id}')" onmouseleave="endHover()">
+      <!-- TOOLTIP: appears above card after 1s hover -->
+      <div class="bk-tooltip" id="tt-${b.id}">
+        <img class="bk-tt-img" src="${DB.books.img(b.id)}" alt="${b.title}" onerror="this.src='https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=280&fit=crop'">
+        <div class="bk-tt-body">
+          <div class="bk-tt-title">${b.title}</div>
+          <div class="bk-tt-author">by ${b.author}${b.year?' · '+b.year:''}</div>
+          <div class="bk-tt-desc">${b.desc||'A fascinating read with valuable insights and practical knowledge for students.'}</div>
+          <div class="bk-tt-meta">
+            <span class="badge ${st.cls}" style="font-size:10.5px">${st.label}</span>
+            <span class="bk-tt-shelf">📍 ${b.shelf}</span>
+            <span class="bk-tt-shelf">${b.available}/${b.copies} copies</span>
+            ${b.publisher?`<span class="bk-tt-shelf">${b.publisher}</span>`:''}
+          </div>
+        </div>
+        <div class="bk-tt-arrow"></div>
+      </div>
+      <div class="bk-img"><img src="${DB.books.img(b.id)}" alt="${b.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=400&h=280&fit=crop'">
+        <div class="bk-badge"><span class="badge ${st.cls}">${st.label}</span></div>
+      </div>
+      <div class="bk-info">
+        <div class="bk-title">${b.title}</div>
+        <div class="bk-author">${b.author}</div>
+        <div class="bk-meta">Shelf: ${b.shelf}</div>
+        <div class="bk-meta">ISBN: ${b.isbn}</div>
+        <button class="bk-btn ${btnCls}" onclick="handleBorrow('${b.id}','${btnCls}')">${btnTxt}</button>
+      </div>
+    </div>`;
+  }).join('');
+  // pagination
+  const pages=Math.ceil(list.length/PER)||1;
+  const pw=document.getElementById('pag-wrap');
+  pw.innerHTML=`<button class="pb" ${page===1?'disabled':''} onclick="page--;draw()">‹</button>`;
+  for(let i=1;i<=Math.min(pages,7);i++) pw.innerHTML+=`<button class="pb ${i===page?'on':''}" onclick="page=${i};draw()">${i}</button>`;
+  pw.innerHTML+=`<button class="pb" ${page>=pages?'disabled':''} onclick="page++;draw()">›</button>`;
+}
+
+function handleBorrow(id,cls){
+  if(!S){Toast.warn('Not logged in','Please log in first');return}
+  if(cls==='na')return;
+  const b=DB.books.find(id);
+  if(cls==='avail'){
+    Modal.confirm('Borrow Book',`Borrow <strong>"${b.title}"</strong> by ${b.author}?<br><br><small style="color:var(--tm)">Due date: ${DB.fmtDate(new Date(Date.now()+14*864e5).toISOString().slice(0,10))} · Return period: 14 days · Fine: ₹5/day late</small>`,
+      ()=>{
+        const st=DB.students.find(S.id);
+        if((st?.borrowed||0)>=(st?.maxBooks||3)){Toast.err('Limit reached',`You can only borrow ${st?.maxBooks||3} books at a time`);return}
+        DB.loans.create(id,S.id,'LIB-01');
+        Toast.ok('Borrowed!',`"${b.title}" has been issued to you`);draw();
+      },'Confirm Borrow','btn-p');
+  }else if(cls==='wait'){
+    Modal.confirm('Join Waitlist',`Add <strong>"${b.title}"</strong> to your reservation queue?`,
+      ()=>{const r=DB.reservations.create(id,S.id);if(r){Toast.ok('Reserved!','Added to waitlist')}else Toast.warn('Already reserved','Already in your queue');draw()},
+      'Reserve','btn-p');
+  }
+}
+// ── 1-SECOND HOVER TOOLTIP ──────────────────────────────
+let _hoverTimer = null;
+let _activeCard = null;
+
+function startHover(e, bookId) {
+  endHover();
+  _activeCard = e.currentTarget;
+  _hoverTimer = setTimeout(() => {
+    const tt = document.getElementById('tt-' + bookId);
+    if (!tt) return;
+    tt.classList.add('show');
+    _activeTooltip = tt;
+  }, 900);
+}
+
+function endHover() {
+  clearTimeout(_hoverTimer);
+  _hoverTimer = null;
+  if (_activeTooltip) {
+    _activeTooltip.classList.remove('show');
+    _activeTooltip = null;
+  }
+  _activeCard = null;
+}
+let _activeTooltip = null;
+
+draw();
+</script>
+</body>
+</html>

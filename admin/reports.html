@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-role="admin">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reports & Analytics — UniLibrary</title><link rel="stylesheet" href="../assets/css/style.css"></head>
+<body><div class="layout">
+<aside class="sidebar" id="app-sb" style="display:flex;flex-direction:column">
+  <div class="sb-logo" style="padding:16px 16px 14px">
+    <div class="sb-logo-icon" style="background:#1E3A8A"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <span class="sb-logo-name">UniLibrary</span>
+  </div>
+  <nav class="sb-nav" style="flex:1;overflow-y:auto"><div class='sb-sec'>Overview</div><a class="nav-a" href="../admin/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></svg>Dashboard</a><a class="nav-a" href="../student/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>Search Books</a><div class='sb-sec'>Management</div><a class="nav-a" href="../admin/catalog.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/><path d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/></svg>Library Catalog</a><a class="nav-a" href="../admin/students.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/><circle cx='9' cy='7' r='4'/><path d='M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/></svg>Students</a><a class="nav-a on" href="../admin/reports.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M3 3v18h18'/><path d='m19 9-5 5-4-4-3 3'/></svg>Reports</a><a class="nav-a" href="../admin/settings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='12' cy='12' r='3'/><path d='M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83'/></svg>Settings</a><div class='sb-sec'>Account</div><a class="nav-a" href="../admin/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>My Profile</a></nav>
+    <div class="sb-signout-wrap">
+    <button class="sb-signout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+    <div class="sb-vol-txt">842,109 Volumes Available</div>
+  </div>
+</aside><div class="sb-ov" id="sb-ov"></div>
+<div class="main">
+<header class="topbar">
+  <div class="tb-l">
+    <button class="tb-toggle" onclick="Sidebar.toggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav class="breadcrumb"><span>Library</span><span class="bc-sep">›</span><span class="bc-cur">Reports</span></nav>
+  </div>
+  <div class="tb-r">
+    <div class="tb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Search books, students…" id="tb-si"><span class="tb-kbd">⌘K</span></div>
+    <button class="tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="17" height="17"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+    <button class="tb-av" id="tb-init" onclick="location.href='profile.html'" title="My Profile">A</button>
+  </div>
+</header>
+<div class="page fade" id="page-content">
+<div class="pg-hd"><div><h1 class="pg-title">Reports & Analytics</h1><p class="pg-sub">System-wide library performance overview.</p></div></div>
+<div class="grid4 mb5" id="stat-cards"></div>
+<div class="g21"><div class="card"><div class="card-hd"><div class="card-hd-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>Most Borrowed Books</div></div><div id="mb-list"></div></div>
+<div class="card"><div class="card-hd"><div class="card-hd-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Monthly Summary</div></div><div style="padding:4px 20px 16px" id="ms-list"></div></div></div>
+</div></div></div>
+<script src="../assets/js/db.js">
+document.getElementById('tb-si')?.addEventListener('keydown',function(e){if(e.key==='Enter'&&this.value)location.href='../student/search.html?q='+encodeURIComponent(this.value)});
+</script><script src="../assets/js/ui.js"></script>
+<script>
+document.getElementById('bc-cur').textContent='Reports';
+document.getElementById('tb-search-input').addEventListener('keydown',function(e){if(e.key==='Enter')location.href='../student/search.html?q='+encodeURIComponent(this.value)});
+setupPage('admin');
+const st=DB.stats();
+const cards=[
+  {lbl:'Total Volumes',val:st.totalVolumes.toLocaleString('en-IN'),sub:'',ic:'ic-slate',svg:'<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>'},
+  {lbl:'Active Users',val:st.activeStudents.toLocaleString('en-IN'),sub:'<span class="green">+8.2% this month</span>',ic:'ic-green',svg:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'},
+  {lbl:'Books Circulating',val:st.circulating.toLocaleString('en-IN'),sub:'Active loans',ic:'ic-blue',svg:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'},
+  {lbl:'Overdue Returns',val:st.overdueCount,sub:`₹${st.totalFines.toLocaleString('en-IN')} in fines`,ic:'ic-red',svg:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'},
+];
+document.getElementById('stat-cards').innerHTML=cards.map(c=>`<div class="sc"><div class="sc-l"><div class="sc-label">${c.lbl}</div><div class="sc-val">${c.val}</div>${c.sub?`<div class="sc-sub">${c.sub}</div>`:''}</div><div class="sc-icon ${c.ic}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${c.svg}</svg></div></div>`).join('');
+const top=DB.books.all().sort((a,b)=>b.borrows-a.borrows).slice(0,8);
+document.getElementById('mb-list').innerHTML=top.map((b,i)=>`<div class="mb-row"><div class="mb-num">${i+1}</div><div class="mb-info"><div class="mb-title">${b.title}</div><div class="mb-author">${b.author}</div></div><div class="mb-count">${b.borrows} borrows</div></div>`).join('');
+const td=new Date().toISOString().slice(0,10);
+const loans=DB.loans.all();const thisMonth=loans.filter(l=>l.borrowed&&l.borrowed.slice(0,7)===td.slice(0,7));
+document.getElementById('ms-list').innerHTML=[
+  {lbl:'Books Issued',val:thisMonth.length},
+  {lbl:'Books Returned',val:thisMonth.filter(l=>l.returned).length},
+  {lbl:'New Registrations',val:DB.students.all().filter(s=>s.joined&&s.joined.slice(0,7)===td.slice(0,7)).length},
+  {lbl:'Fines Collected',val:'₹'+thisMonth.filter(l=>l.fine>0).reduce((s,l)=>s+l.fine,0).toFixed(2)},
+  {lbl:'Reservations Made',val:DB.reservations.all().length},
+].map(r=>`<div class="ms-row"><span class="ms-lbl">${r.lbl}</span><span class="ms-val">${r.val}</span></div>`).join('');
+</script></body></html>

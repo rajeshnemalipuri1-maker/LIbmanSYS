@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Register — UniLibrary</title><link rel="stylesheet" href="../assets/css/style.css"></head>
+<body>
+<div class="auth-pg">
+  <div class="auth-box" style="max-width:480px">
+    <div class="auth-logo"><div class="auth-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div><span class="auth-logo-name">UniLibrary</span></div>
+    <h2 class="auth-title">Create Student Account</h2>
+    <p class="auth-sub" style="margin-bottom:20px">Register with your university roll number.</p>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Full Name *</label><input id="r-name" class="fi" placeholder="Ananya Sharma"></div>
+      <div class="fg"><label class="fl">Email *</label><input id="r-email" class="fi" type="email" placeholder="name@uni.edu"></div>
+    </div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Roll Number *</label><input id="r-roll" class="fi" placeholder="Y23CS001" oninput="checkRoll(this)"><div class="ferr" id="roll-err">Invalid format. Use Y23CS001</div></div>
+      <div class="fg"><label class="fl">Branch *</label>
+        <select id="r-branch" class="fi">
+          <option value="">Select branch</option>
+          <option value="Computer Science">Computer Science (CS)</option>
+          <option value="Data Science">Data Science (CD)</option>
+          <option value="Electronics">Electronics (EC)</option>
+          <option value="CS Mathematics">CS Mathematics (CM)</option>
+          <option value="CS Optimization">CS Optimization (CO)</option>
+          <option value="Cognitive Science">Cognitive Science (CB)</option>
+          <option value="Electrical Engineering">Electrical Engineering (EE)</option>
+        </select>
+      </div>
+    </div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Year *</label><select id="r-year" class="fi"><option value="">Year</option><option value="1">1st Year</option><option value="2">2nd Year</option><option value="3">3rd Year</option><option value="4">4th Year</option></select></div>
+      <div class="fg"><label class="fl">Phone</label><input id="r-phone" class="fi" placeholder="+91 98765 43210"></div>
+    </div>
+    <div class="fg"><label class="fl">Address / Hostel</label><input id="r-addr" class="fi" placeholder="Hostel A-204"></div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Password *</label><input id="r-pass" class="fi" type="password" placeholder="Min. 6 characters"></div>
+      <div class="fg"><label class="fl">Confirm Password *</label><input id="r-pass2" class="fi" type="password" placeholder="Repeat password"><div class="ferr" id="pass-err">Passwords do not match</div></div>
+    </div>
+    <div class="ferr" id="reg-err" style="margin-bottom:12px"></div>
+    <button class="btn btn-p btn-full btn-lg" id="reg-btn" onclick="doRegister()">Create Account</button>
+    <div class="auth-switch mt5">Already registered? <a href="login.html">Sign in</a></div>
+  </div>
+</div>
+<script src="../assets/js/db.js"></script><script src="../assets/js/ui.js"></script>
+<script>
+function checkRoll(el){const v=el.value.trim();const ok=/^Y\d{2}(CS|CD|EC|CM|CO|CB|EE)\d{3}$/.test(v);document.getElementById('roll-err').classList.toggle('on',v.length>4&&!ok)}
+function doRegister(){
+  const name=document.getElementById('r-name').value.trim(),email=document.getElementById('r-email').value.trim(),roll=document.getElementById('r-roll').value.trim(),branch=document.getElementById('r-branch').value,yr=+document.getElementById('r-year').value,phone=document.getElementById('r-phone').value.trim(),addr=document.getElementById('r-addr').value.trim(),pass=document.getElementById('r-pass').value,pass2=document.getElementById('r-pass2').value;
+  document.getElementById('pass-err').classList.remove('on');document.getElementById('reg-err').classList.remove('on');
+  if(!name||!email||!roll||!branch||!yr||!pass){Toast.warn('Missing fields','Please fill all required fields');return}
+  if(!/^Y\d{2}(CS|CD|EC|CM|CO|CB|EE)\d{3}$/.test(roll)){document.getElementById('roll-err').classList.add('on');return}
+  if(pass!==pass2){document.getElementById('pass-err').classList.add('on');return}
+  if(pass.length<6){Toast.warn('Password too short','Minimum 6 characters');return}
+  const sts=DB.students.all();
+  if(sts.find(s=>s.email===email)){const e=document.getElementById('reg-err');e.textContent='Email already registered';e.classList.add('on');return}
+  const id='STU-'+String(Date.now()).slice(-4);const joined=new Date().toISOString().slice(0,10);
+  const newStu={id,name,email,pass,roll,branch,year:yr,phone,addr,joined,status:'active',borrowed:0,maxBooks:3,overdue:0,fines:0,role:'student'};
+  sts.push(newStu);localStorage.setItem('ul_st',JSON.stringify(sts));
+  DB.auth.login(email,pass);
+  Toast.ok('Account created!','Welcome to UniLibrary');
+  setTimeout(()=>location.href='../student/dashboard.html',1000);
+}
+</script>
+</body></html>

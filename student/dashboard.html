@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-role="student">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — UniLibrary</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="app-sb" style="display:flex;flex-direction:column">
+  <div class="sb-logo" style="padding:16px 16px 14px">
+    <div class="sb-logo-icon" style="background:#1E3A8A"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+    <span class="sb-logo-name">UniLibrary</span>
+  </div>
+  <nav class="sb-nav" style="flex:1;overflow-y:auto"><div class='sb-sec'>Navigation</div><a class="nav-a on" href="../student/dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/></svg>Dashboard</a><a class="nav-a" href="../student/search.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx='11' cy='11' r='8'/><path d='m21 21-4.35-4.35'/></svg>Search Books</a><a class="nav-a" href="../student/borrowed.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20'/></svg>Borrowed Books</a><a class="nav-a" href="../student/reservations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/></svg>Reservations</a><a class="nav-a" href="../student/requests.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>My Requests</a><a class="nav-a" href="../student/profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg>My Profile</a></nav>
+    <div class="sb-signout-wrap">
+    <button class="sb-signout-btn" onclick="logout()">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Sign Out
+    </button>
+    <div class="sb-vol-txt">842,109 Volumes Available</div>
+  </div>
+</aside><div class="sb-ov" id="sb-ov"></div>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+  <div class="tb-l">
+    <button class="tb-toggle" onclick="Sidebar.toggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <nav class="breadcrumb"><span>Library</span><span class="bc-sep">›</span><span class="bc-cur">Dashboard</span></nav>
+  </div>
+  <div class="tb-r">
+    <div class="tb-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Search books, students…" id="tb-si"><span class="tb-kbd">⌘K</span></div>
+    <button class="tb-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="17" height="17"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button>
+    <button class="tb-av" id="tb-init" onclick="location.href='profile.html'" title="My Profile">A</button>
+  </div>
+</header>
+
+  <div class="page fade">
+    <div class="pg-hd">
+      <div><h1 class="pg-title">Dashboard</h1><p class="pg-sub" id="dash-sub">Welcome back. You have 3 books currently borrowed.</p></div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="grid4 mb6" id="stat-cards"></div>
+
+    <!-- MAIN GRID -->
+    <div class="g21" style="align-items:flex-start">
+      <!-- Current Loans -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-hd-title">Current Loans</div>
+          <a href="borrowed.html" class="btn btn-ghost btn-sm">View All</a>
+        </div>
+        <div id="loans-list"></div>
+        <!-- Terms -->
+        <div style="padding:16px 20px;border-top:1px solid var(--border-l)">
+          <div style="display:flex;align-items:center;gap:7px;margin-bottom:12px;font-size:13.5px;font-weight:600;color:var(--text)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="16" height="16"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h6M3 15h6"/></svg>
+            Library Terms
+          </div>
+          <div class="terms-box">
+            <div class="term-item"><span class="term-n">1.</span>Maximum 3 books borrowed simultaneously.</div>
+            <div class="term-item"><span class="term-n">2.</span>Books must be returned within 14 days.</div>
+            <div class="term-item"><span class="term-n">3.</span>Late returns incur a ₹5 per day fine.</div>
+            <div class="term-item"><span class="term-n">4.</span>One renewal allowed if no reservations exist.</div>
+            <div class="term-item"><span class="term-n">5.</span>Lost or damaged books must be paid for in full.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="card">
+        <div class="card-hd"><div class="card-hd-title">Recent Activity</div></div>
+        <div id="activity" style="padding:4px 20px 12px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="../assets/js/db.js">
+document.getElementById('tb-si')?.addEventListener('keydown',function(e){if(e.key==='Enter'&&this.value)location.href='../student/search.html?q='+encodeURIComponent(this.value)});
+</script>
+<script src="../assets/js/ui.js"></script>
+<script>
+const S=setupPage('student');
+if(S){
+  const st=DB.students.find(S.id);
+  const myLoans=DB.loans.forStudent(S.id);
+  const myRvns=DB.reservations.forStudent(S.id).filter(r=>r.status!=='cancelled');
+  const overdue=myLoans.filter(l=>DB.daysUntil(l.due)<0);
+  const booksRead=(st?.borrowed||0)+24;
+
+  document.getElementById('dash-sub').textContent=`Welcome back, ${S.name.split(' ')[0]}. You have ${myLoans.length} book${myLoans.length!==1?'s':''} currently borrowed.`;
+
+  // STAT CARDS
+  const cards=[
+    {lbl:'Books Borrowed',val:myLoans.length,sub:`Max: ${st?.maxBooks||3} books`,icn:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',ic:'ic-blue'},
+    {lbl:'Reservations',val:myRvns.length,sub:myRvns.find(r=>r.status==='ready')?'Pending pickup':'No pickups pending',icn:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',ic:'ic-amber'},
+    {lbl:'Overdue',val:overdue.length,sub:overdue.length>0?`Fine: ₹${overdue.reduce((s,l)=>s+l.fine,0).toFixed(2)}`:'No overdue books',icn:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',ic:'ic-red'},
+    {lbl:'Books Read',val:booksRead,sub:`<span class="green">+12% vs last sem</span>`,icn:'<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',ic:'ic-green'},
+  ];
+  document.getElementById('stat-cards').innerHTML=cards.map(c=>`
+    <div class="sc">
+      <div class="sc-l"><div class="sc-label">${c.lbl}</div><div class="sc-val">${c.val}</div><div class="sc-sub">${c.sub}</div></div>
+      <div class="sc-icon ${c.ic}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${c.icn}</svg></div>
+    </div>`).join('');
+
+  // LOANS
+  document.getElementById('loans-list').innerHTML=myLoans.length?myLoans.map(l=>{
+    const bk=DB.books.find(l.bookId);const st=DB.loanStatus(l);
+    return`<div class="loan-row">
+      <div class="loan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+      <div class="f1 mn0">
+        <div class="td-main trunc">${bk?.title||'—'}</div>
+        <div class="td-sub">${bk?.author||'—'}</div>
+      </div>
+      <div class="flex ai-c g3">
+        <span class="loan-due">Due: ${DB.fmtDate(l.due)}</span>
+        <span class="badge ${st.cls}">${st.label}</span>
+      </div>
+    </div>`;
+  }).join(''):`<div class="empty"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><h3>No books borrowed</h3><p>Search the catalog to borrow books</p></div>`;
+
+  // ACTIVITY
+  const acts=[
+    {dot:'g',txt:`<strong>Borrowed</strong> Deep Learning`,time:'2 hours ago'},
+    {dot:'s',txt:`<strong>Returned</strong> The Pragmatic Programmer`,time:'1 day ago'},
+    {dot:'',txt:`<strong>Reserved</strong> Design Patterns`,time:'3 days ago'},
+    {dot:'a',txt:`<strong>Fine Paid</strong> Data Structures`,time:'5 days ago'},
+    {dot:'g',txt:`<strong>Borrowed</strong> Clean Code`,time:'1 week ago'},
+    {dot:'s',txt:`<strong>Returned</strong> Operating Systems`,time:'2 weeks ago'},
+  ];
+  document.getElementById('activity').innerHTML=acts.map(a=>`
+    <div class="act-row">
+      <div class="act-dot ${a.dot}"></div>
+      <div class="act-txt">${a.txt}</div>
+      <div class="act-time">${a.time}</div>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
